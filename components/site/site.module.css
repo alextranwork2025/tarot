@@ -1,0 +1,250 @@
+.page {
+  --background: #100c0d;
+  --foreground: #f3eae1;
+  --card-deep: #1a1415;
+  --card-muted: #171112;
+  --antique-gold: #b89b62;
+  --scarlet: #b89b62;
+  --fox-glow: #dfc38e;
+  --fox-red: #782c3d;
+  --gilded: #756044;
+  --stone-mist: #c2b5ac;
+  --focus-ring: #dfc38e;
+  --site-border: #554634;
+  --site-surface: #191314;
+  --site-max: 1280px;
+  background: var(--background);
+  color: var(--foreground);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page > header {
+  border-bottom: 1px solid var(--site-border);
+  background: #100c0df7;
+  box-shadow: none;
+}
+
+.page > header > div {
+  max-width: var(--site-max);
+  height: 72px;
+}
+
+.page > header > div > a[href="/"] {
+  color: var(--antique-gold);
+  font-size: 1.8rem;
+}
+
+.page > header nav a[href="/"] {
+  font-size: .875rem;
+}
+
+.page > header nav a[aria-current="page"],
+.page > header nav button[aria-current="page"] {
+  border-bottom: 1px solid var(--antique-gold);
+  border-radius: 0;
+  background: transparent;
+  color: var(--antique-gold);
+}
+
+.page > header a[href="/dat-lich"],
+.page > header a[href="/khach-hang/login"] {
+  border: 1px solid var(--antique-gold);
+  border-radius: 3px;
+  box-shadow: none;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: .88rem;
+  font-weight: 500;
+}
+
+.page > header a[href="/dat-lich"] {
+  background: var(--antique-gold);
+  color: var(--background);
+}
+
+.page > header a[href="/dat-lich"]:hover {
+  background: #d4bc8a;
+  color: var(--background);
+}
+
+.page :is(a,button):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.page > main {
+  flex: 1;
+}
+
+/* Shared controls on pages that still use Tailwind utilities. */
+.page :is(a, button):global(.bg-antique-gold):not(:disabled) {
+  border-color: var(--antique-gold);
+  background-color: var(--antique-gold);
+  color: var(--background);
+  box-shadow: none;
+}
+
+.page :is(a, button):global(.bg-antique-gold):not(:disabled):hover {
+  border-color: #d5be90;
+  background-color: #d5be90;
+}
+
+.page > main :is(a, button):global(.rounded-full) {
+  border-radius: 3px;
+}
+
+.page > main [class*="bg-card-deep"][class*="border"]:hover {
+  border-color: var(--antique-gold);
+  box-shadow: none;
+}
+
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 46px;
+  padding: .65rem 1.2rem;
+  border: 1px solid var(--antique-gold);
+  border-radius: 3px;
+  color: #100c0d;
+  background: var(--antique-gold);
+  font-size: .9rem;
+  font-weight: 600;
+  transition: background .2s ease;
+}
+
+.primaryButton:hover { background: #d5be90; }
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  margin-bottom: 1.1rem;
+}
+
+.sectionHeading h2 {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #dec9ad;
+  margin: 0;
+}
+
+.rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #b89b62, #4a3928);
+}
+
+.sectionLink, .textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: #d8ba81;
+  font-size: .85rem;
+  min-height: 40px;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+.sectionLink { white-space: nowrap; }
+.textLink:hover, .sectionLink:hover { color: #f6dba1; text-decoration: underline; }
+
+.intro {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid #514231;
+}
+.introImage { object-fit: cover; }
+.introShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(16,12,13,.92) 0%, rgba(16,12,13,.78) 45%, rgba(16,12,13,.28) 100%);
+}
+.introInner {
+  position: relative;
+  max-width: var(--site-max);
+  margin: 0 auto;
+  padding: 3.25rem 2rem;
+}
+.introCopy { max-width: 630px; padding-left: 1.6rem; border-left: 1px solid var(--antique-gold); }
+.introCopy h1 {
+  margin: 0;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(2.3rem, 4vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.08;
+  color: #decaad;
+  text-wrap: balance;
+}
+.introCopy p { margin: .9rem 0 0; line-height: 1.7; }
+
+.page :global(.prose) { color: var(--stone-mist); line-height: 1.85; overflow-wrap: anywhere; }
+.page :global(.prose) > :first-child { margin-top: 0; }
+.page :global(.prose) :is(h2, h3, h4) {
+  margin: 2rem 0 .75rem;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #dec9ad;
+}
+.page :global(.prose) h2 { font-size: 2rem; }
+.page :global(.prose) h3 { font-size: 1.6rem; }
+.page :global(.prose) h4 { font-size: 1.35rem; }
+.page :global(.prose) :is(p, ul, blockquote, img) { margin: 0 0 1.1rem; }
+.page :global(.prose) ul { padding-left: 1.3rem; list-style: disc; }
+.page :global(.prose) li { margin-bottom: .35rem; }
+.page :global(.prose) li::marker { color: var(--antique-gold); }
+.page :global(.prose) strong { color: var(--foreground); }
+.page :global(.prose) a { color: #d8ba81; text-decoration: underline; text-underline-offset: 4px; }
+.page :global(.prose) blockquote {
+  padding-left: 1.1rem;
+  border-left: 1px solid var(--antique-gold);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 1.4rem;
+  line-height: 1.5;
+  color: var(--foreground);
+}
+.page :global(.prose) img { max-width: 100%; border: 1px solid var(--site-border); }
+
+.footer { border-top: 1px solid var(--site-border); background: #0d0809; }
+.footerInner { max-width: var(--site-max); padding: 1.6rem 2rem; margin: 0 auto; }
+.footerTop { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; }
+.footerBrand { color: var(--antique-gold); font-family: var(--font-cormorant),Georgia,serif; font-size: 2rem; line-height: 1.1; }
+.footerNav { display: flex; gap: .4rem 1.2rem; flex-wrap: wrap; color: var(--stone-mist); font-size: .8rem; }
+.footerNav a { padding: .4rem 0; }
+.footerNav a:hover { color: #d8ba81; }
+.footerBottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; padding-top: 1rem; border-top: 1px solid #3c3027; margin-top: 1rem; color: #a99b90; font-size: .73rem; }
+.footerBottom p { margin: 0; }
+
+@media (min-width: 1024px) {
+  .page > header a[href="/dat-lich"] { order: 2; }
+}
+
+@media (max-width: 850px) {
+  .introInner, .footerInner { padding-left: 1.4rem; padding-right: 1.4rem; }
+}
+
+@media (max-width: 600px) {
+  .page > header > div { height: 64px; }
+  .page > header > div > a[href="/"] { font-size: 1.55rem; }
+  .page > header > div { padding-left: 1rem; padding-right: 1rem; gap: .5rem; }
+  .page > header > div > div:last-child { gap: .45rem; }
+  .page > header a[href="/dat-lich"] { display: inline-flex; min-height: 40px; padding: .4rem .75rem; white-space: nowrap; }
+  .page > header a[href="/dat-lich"] svg { display: none; }
+  .sectionHeading { gap: .6rem; margin-bottom: .9rem; }
+  .sectionHeading h2 { font-size: 2rem; }
+  .sectionLink { font-size: .78rem; gap: .2rem; }
+  .sectionLink svg { width: 12px; }
+  .introInner { padding: 2.25rem 1rem; }
+  .introCopy { padding-left: 1.1rem; }
+  .footerInner { padding-left: 1rem; padding-right: 1rem; }
+  .footerTop { align-items: start; flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryButton { transition: none; }
+}

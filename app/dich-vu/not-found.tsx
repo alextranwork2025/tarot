@@ -1,12 +1,10 @@
 import Link from "next/link";
 
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
+import { SiteShell } from "@/components/site/SiteShell";
 
 export default function ServiceNotFound() {
   return (
-    <>
-      <Header />
+    <SiteShell>
       <main className="grid min-h-screen place-items-center px-5 py-32 text-center md:px-8">
         <section className="max-w-xl">
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-antique-gold">404</p>
@@ -19,7 +17,6 @@ export default function ServiceNotFound() {
           </Link>
         </section>
       </main>
-      <Footer />
-    </>
+    </SiteShell>
   );
 }

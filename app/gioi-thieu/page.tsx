@@ -3,8 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react";
 
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
+import { SiteShell } from "@/components/site/SiteShell";
 import { Reveal } from "@/components/Reveal";
 import { SacredGeometry } from "@/components/SacredGeometry";
 import { ScrollToTopOnMount } from "@/components/ScrollToTopOnMount";
@@ -33,8 +32,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <>
-      <Header />
+    <SiteShell>
       <ScrollToTopOnMount />
       <main className="overflow-hidden">
         <AboutHero />
@@ -45,8 +43,7 @@ export default function AboutPage() {
         <PrinciplesSection />
         <ClosingSection />
       </main>
-      <Footer />
-    </>
+    </SiteShell>
   );
 }
 

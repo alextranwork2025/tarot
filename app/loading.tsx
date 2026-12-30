@@ -1,10 +1,11 @@
+import styles from "@/components/site/site.module.css";
+
 export default function Loading() {
   return (
-    <main className="grid min-h-screen place-items-center px-5 text-center">
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-antique-gold">Đang tải</p>
-        <p className="mt-4 font-serif text-4xl text-ivory">Không gian đang được mở...</p>
-      </div>
-    </main>
+    <div className={styles.page}>
+      <main className="grid place-items-center px-5 text-center" aria-busy="true">
+        <p className="font-serif text-3xl text-ivory" role="status">Đang tải nội dung…</p>
+      </main>
+    </div>
   );
 }

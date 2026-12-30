@@ -1,3 +1,4 @@
+import { SiteShell } from "@/components/site/SiteShell";
 import { CustomerChangePasswordForm } from "@/components/customer/CustomerForms";
 import { requireCustomerAllowPasswordChange } from "@/lib/auth/customer";
 
@@ -12,8 +13,10 @@ export default async function CustomerChangePasswordPage({ searchParams }: Props
   const params = await searchParams;
 
   return (
-    <main className="grid min-h-screen place-items-center px-5 py-24">
-      <CustomerChangePasswordForm required={params.required === "1"} />
-    </main>
+    <SiteShell>
+      <main className="grid place-items-center px-5 py-24">
+        <CustomerChangePasswordForm required={params.required === "1"} />
+      </main>
+    </SiteShell>
   );
 }

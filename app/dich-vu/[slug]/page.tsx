@@ -4,8 +4,7 @@ import { CalendarDays } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
+import { SiteShell } from "@/components/site/SiteShell";
 import { MarkdownContent } from "@/components/blog/MarkdownContent";
 import { ServiceImage } from "@/components/services/ServiceImage";
 import { getPublishedServiceBySlug } from "@/lib/queries/services";
@@ -122,9 +121,8 @@ export default async function ServiceDetailPage({ params }: Props) {
     : null;
 
   return (
-    <>
-      <Header />
-      <main className="min-h-screen px-5 pb-24 pt-32 md:px-8">
+    <SiteShell>
+      <main className="min-h-screen px-5 pb-24 pt-10 md:px-8">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
         {faqJsonLd ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} /> : null}
         <div className="mx-auto max-w-7xl">
@@ -228,7 +226,6 @@ export default async function ServiceDetailPage({ params }: Props) {
           </section>
         </div>
       </main>
-      <Footer />
-    </>
+    </SiteShell>
   );
 }

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
+import { PageIntro } from "@/components/site/PageIntro";
+import { SiteShell } from "@/components/site/SiteShell";
 import { BraceletCard } from "@/components/bracelets/BraceletCard";
 import { getBraceletFilterOptions, getPublishedBracelets } from "@/lib/queries/bracelets";
 
@@ -27,13 +27,10 @@ export default async function BraceletsPage({ searchParams }: Props) {
   const pages = Math.max(1, Math.ceil(result.count / result.pageSize));
 
   return (
-    <>
-      <Header />
-      <main className="min-h-screen px-5 pb-24 pt-32 md:px-8">
-        <div className="mx-auto max-w-7xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-antique-gold">Sản phẩm tư vấn riêng</p>
-          <h1 className="mt-4 font-serif text-5xl text-ivory md:text-7xl">Vòng tay phong thủy</h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-stone-mist">Các mẫu vòng tay được giới thiệu để bạn xem chất liệu, kích thước và ý nghĩa biểu tượng trước khi nhắn Huyền Cảnh tư vấn.</p>
+    <SiteShell>
+      <main>
+        <PageIntro title="Vòng tay phong thủy" description="Các mẫu vòng tay được giới thiệu để bạn xem chất liệu, kích thước và ý nghĩa biểu tượng trước khi nhắn Huyền Cảnh tư vấn." image="/images/home-v2/bracelets.webp" />
+        <div className="mx-auto max-w-[1280px] px-4 pb-16 md:px-8">
 
           <form className="mt-10 grid gap-3 border-y border-gilded/30 py-5 md:grid-cols-[1fr_220px_180px_auto]">
             <input name="q" defaultValue={params.q} placeholder="Tìm theo tên vòng tay" className="min-h-11 rounded-sm border border-gilded/50 bg-obsidian px-3 text-ivory" />
@@ -61,7 +58,6 @@ export default async function BraceletsPage({ searchParams }: Props) {
           </nav>
         </div>
       </main>
-      <Footer />
-    </>
+    </SiteShell>
   );
 }

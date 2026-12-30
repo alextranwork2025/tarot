@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
+import { SiteShell } from "@/components/site/SiteShell";
 import { MarkdownContent } from "@/components/blog/MarkdownContent";
 import { BraceletCard } from "@/components/bracelets/BraceletCard";
 import { BraceletConsultation } from "@/components/bracelets/BraceletConsultation";
@@ -52,9 +51,8 @@ export default async function BraceletDetailPage({ params }: Props) {
   };
 
   return (
-    <>
-      <Header />
-      <main className="min-h-screen px-5 pb-44 pt-32 md:px-8 md:pb-24">
+    <SiteShell>
+      <main className="min-h-screen px-5 pb-44 pt-10 md:px-8 md:pb-24">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
         <div className="mx-auto max-w-7xl">
           <nav className="text-sm text-stone-mist"><Link href="/vong-tay-phong-thuy" className="text-antique-gold">Vòng tay phong thủy</Link> / {bracelet.name}</nav>
@@ -108,7 +106,6 @@ export default async function BraceletDetailPage({ params }: Props) {
           {related.length ? <section className="mt-14 border-t border-gilded/30 pt-10"><h2 className="font-serif text-4xl text-ivory">Vòng tay liên quan</h2><div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{related.map((item) => <BraceletCard key={item.id} bracelet={item} />)}</div></section> : null}
         </div>
       </main>
-      <Footer />
-    </>
+    </SiteShell>
   );
 }

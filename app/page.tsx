@@ -3,12 +3,13 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Suspense } from "react";
 
-import { Header } from "@/components/Header";
 import { HomeImage } from "@/components/home/HomeImage";
-import { navigationItems } from "@/data/navigation";
+import { RuleHeading } from "@/components/site/RuleHeading";
+import { SiteShell } from "@/components/site/SiteShell";
+import site from "@/components/site/site.module.css";
 import { getActiveServices } from "@/lib/queries/services";
 import { getPublishedStoneJars } from "@/lib/queries/stones";
-import { getContactSettings, getPublishedBracelets } from "@/lib/queries/bracelets";
+import { getPublishedBracelets } from "@/lib/queries/bracelets";
 import { getLatestPublishedBlogPosts } from "@/lib/queries/blog";
 import styles from "./home.module.css";
 
@@ -19,22 +20,10 @@ const images = {
   about: "/images/home-v2/about.webp",
 } as const;
 
-function SectionHeading({ title, href, linkLabel = "Xem tất cả" }: {
-  title: string; href?: string; linkLabel?: string;
-}) {
-  return (
-    <div className={styles.sectionHeading}>
-      <h2>{title}</h2>
-      <span className={styles.rule} aria-hidden="true" />
-      {href ? <Link className={styles.sectionLink} href={href}>{linkLabel}<ArrowRight size={15} aria-hidden="true" /></Link> : null}
-    </div>
-  );
-}
-
 function SectionLoading({ title }: { title: string }) {
   return (
     <section className={styles.section} aria-busy="true">
-      <SectionHeading title={title} />
+      <RuleHeading title={title} />
       <p className={styles.emptyText}>Đang tải nội dung…</p>
     </section>
   );
@@ -49,7 +38,7 @@ function Hero() {
         <div className={styles.heroCopy}>
           <h1>Tarot &amp; <br />hành trình nội tâm</h1>
           <p>Lắng nghe, chiêm nghiệm và khám phá bản thân.</p>
-          <Link className={styles.primaryButton} href="#readings">Khám phá dịch vụ <ArrowRight size={17} aria-hidden="true" /></Link>
+          <Link className={site.primaryButton} href="#readings">Khám phá dịch vụ <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
       </div>
     </section>
@@ -61,7 +50,7 @@ async function Services() {
   const visibleServices = services.slice(0, 3);
   return (
     <section id="readings" className={styles.section}>
-      <SectionHeading title="Dịch vụ Tarot" href="/dich-vu" />
+      <RuleHeading title="Dịch vụ Tarot" href="/dich-vu" />
       {visibleServices.length ? (
         <div className={styles.serviceGrid}>
           {visibleServices.map((service) => (
@@ -76,7 +65,7 @@ async function Services() {
               <div className={styles.cardBody}>
                 <h3><Link href={`/dich-vu/${service.slug}`}>{service.name}</Link></h3>
                 <p className={styles.cardMeta}>{service.duration_minutes} phút · {service.price > 0 ? `${service.price.toLocaleString("vi-VN")}₫` : "Giá đang cập nhật"}</p>
-                <Link className={styles.textLink} href={`/dich-vu/${service.slug}`}>Xem chi tiết <ArrowRight size={15} aria-hidden="true" /></Link>
+                <Link className={site.textLink} href={`/dich-vu/${service.slug}`}>Xem chi tiết <ArrowRight size={15} aria-hidden="true" /></Link>
               </div>
             </article>
           ))}
@@ -89,7 +78,7 @@ async function Services() {
           <div className={styles.emptyServiceBody}>
             <h3>Dịch vụ đang được cập nhật</h3>
             <p>Hiện chưa có gói trải bài khả dụng để đặt lịch.</p>
-            <Link className={styles.textLink} href="/dich-vu">Tìm hiểu về trải bài Tarot <ArrowRight size={15} aria-hidden="true" /></Link>
+            <Link className={site.textLink} href="/dich-vu">Tìm hiểu về trải bài Tarot <ArrowRight size={15} aria-hidden="true" /></Link>
           </div>
         </div>
       )}
@@ -137,7 +126,7 @@ async function Products() {
   ]);
   return (
     <section id="products" className={styles.section}>
-      <SectionHeading title="Sản phẩm nổi bật" />
+      <RuleHeading title="Sản phẩm nổi bật" />
       <div className={styles.productGrid}>
         <ProductCategory title="Lọ đá phong thủy" href="/lo-da-phong-thuy" photo={images.jars} product={jars.jars[0]} />
         <ProductCategory title="Vòng tay phong thủy" href="/vong-tay-phong-thuy" photo={images.bracelets} product={bracelets.bracelets[0]} />
@@ -149,14 +138,14 @@ async function Products() {
 function About() {
   return (
     <section id="about" className={styles.section}>
-      <SectionHeading title="Về Huyền Cảnh" />
+      <RuleHeading title="Về Huyền Cảnh" />
       <div className={styles.aboutGrid}>
         <div className={styles.aboutMedia}>
           <Image src={images.about} alt="Hình minh họa buổi trải bài Tarot trong không gian riêng tư" fill className={styles.image} sizes="(min-width: 768px) 58vw, 100vw" />
         </div>
         <div className={styles.aboutCopy}>
           <p>Lắng nghe chân thành.<br />Tôn trọng sự riêng tư.<br />Không phán xét.</p>
-          <Link className={styles.textLink} href="/gioi-thieu">Tìm hiểu thêm <ArrowRight size={15} aria-hidden="true" /></Link>
+          <Link className={site.textLink} href="/gioi-thieu">Tìm hiểu thêm <ArrowRight size={15} aria-hidden="true" /></Link>
         </div>
       </div>
     </section>
@@ -167,7 +156,7 @@ async function Blog() {
   const posts = await getLatestPublishedBlogPosts(2);
   return (
     <section id="blog" className={styles.section}>
-      <SectionHeading title="Góc chia sẻ" href="/blog" />
+      <RuleHeading title="Góc chia sẻ" href="/blog" />
       <div className={styles.blogGrid}>
         {posts.length ? posts.map((post) => (
           <Link key={post.id} href={`/blog/${post.slug}`} className={styles.blogItem}>
@@ -194,46 +183,9 @@ async function Blog() {
   );
 }
 
-function safeContactUrl(url: string | null | undefined) {
-  if (!url) return null;
-  try { return new URL(url).protocol === "https:" ? url : null; }
-  catch { return null; }
-}
-
-async function ContactLinks() {
-  const settings = await getContactSettings().catch(() => null);
-  const links = [{ label: "Zalo", href: safeContactUrl(settings?.zalo_url) }, { label: "Facebook", href: safeContactUrl(settings?.facebook_url) }].filter((link): link is { label: string; href: string } => Boolean(link.href));
-  return links.length ? (
-    <nav className={styles.footerNav} aria-label="Liên hệ Huyền Cảnh">
-      {links.map((link) => <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>)}
-    </nav>
-  ) : null;
-}
-
-function HomeFooter() {
-  return (
-    <footer className={styles.footer}>
-      <div className={styles.footerInner}>
-        <div className={styles.footerTop}>
-          <Link className={styles.footerBrand} href="/">Huyền Cảnh</Link>
-          <nav aria-label="Điều hướng chân trang" className={styles.footerNav}>
-            {navigationItems.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
-          </nav>
-          <Suspense fallback={null}><ContactLinks /></Suspense>
-        </div>
-        <div className={styles.footerBottom}>
-          <p>Tarot phục vụ mục đích chiêm nghiệm và tham khảo, không thay thế tư vấn chuyên môn.</p>
-          <p>© {new Date().getFullYear()} Huyền Cảnh.</p>
-        </div>
-      </div>
-    </footer>
-  );
-}
-
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <Header />
+    <SiteShell>
       <main>
         <Hero />
         <div className={styles.content}>
@@ -243,7 +195,6 @@ export default function Home() {
           <Suspense fallback={<SectionLoading title="Góc chia sẻ" />}><Blog /></Suspense>
         </div>
       </main>
-      <HomeFooter />
-    </div>
+    </SiteShell>
   );
 }
