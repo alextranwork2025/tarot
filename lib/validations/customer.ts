@@ -22,7 +22,7 @@ export const customerProfileSchema = z.object({
 
 export const changePasswordSchema = z
   .object({
-    currentPassword: z.string().optional(),
+    currentPassword: z.string().min(1, "Vui lòng nhập mật khẩu hiện tại."),
     newPassword: z.string().min(8, "Mật khẩu mới cần ít nhất 8 ký tự."),
     confirmPassword: z.string().min(8, "Vui lòng nhập lại mật khẩu mới."),
   })
@@ -32,5 +32,9 @@ export const changePasswordSchema = z
   })
   .refine((value) => value.newPassword !== DEFAULT_CUSTOMER_PASSWORD, {
     message: "Không được tiếp tục dùng mật khẩu mặc định.",
+    path: ["newPassword"],
+  })
+  .refine((value) => value.newPassword !== value.currentPassword, {
+    message: "Mật khẩu mới phải khác mật khẩu hiện tại.",
     path: ["newPassword"],
   });
