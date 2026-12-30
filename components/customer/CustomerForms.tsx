@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 
+import styles from "@/components/site/site.module.css";
 import {
   adminCreateCustomerAccountAction,
   customerChangePasswordAction,
@@ -10,6 +11,8 @@ import {
   updateCustomerProfileAction,
   type CustomerActionState,
 } from "@/lib/actions/customer/account";
+
+const siteInputClass = "min-h-12 w-full min-w-0 rounded-[3px] border border-[#554634] bg-obsidian px-4 text-ivory focus:outline-none focus:ring-2 focus:ring-antique-gold";
 
 type Message = CustomerActionState | null;
 
@@ -32,6 +35,14 @@ function SubmitButton({ pending, label, pendingLabel }: { pending: boolean; labe
       disabled={pending}
       className="min-h-12 rounded-full bg-antique-gold px-6 text-sm font-semibold uppercase tracking-[0.15em] text-obsidian transition hover:bg-ivory focus:outline-none focus:ring-2 focus:ring-ivory disabled:cursor-not-allowed disabled:opacity-60"
     >
+      {pending ? pendingLabel : label}
+    </button>
+  );
+}
+
+function SiteSubmitButton({ pending, label, pendingLabel }: { pending: boolean; label: string; pendingLabel: string }) {
+  return (
+    <button type="submit" disabled={pending} className={`${styles.primaryButton} justify-center disabled:cursor-not-allowed disabled:opacity-60`}>
       {pending ? pendingLabel : label}
     </button>
   );
@@ -81,7 +92,7 @@ export function CustomerLoginForm({ notice }: { notice?: string }) {
 
   return (
     <form
-      className="mx-auto max-w-md rounded-lg border border-gilded/40 bg-card-deep/85 p-6"
+      className="w-full max-w-md border border-[#554634] bg-[#191314] p-5 md:p-7"
       onSubmit={handleSubmit((values) => {
         const formData = new FormData();
         formData.set("phone", values.phone);
@@ -92,18 +103,18 @@ export function CustomerLoginForm({ notice }: { notice?: string }) {
         });
       })}
     >
-      <h1 className="font-serif text-4xl text-ivory">Đăng nhập khách hàng</h1>
+      <h1 className="font-serif text-4xl font-semibold text-[#decaad]">Đăng nhập khách hàng</h1>
       <p className="mt-3 text-sm leading-6 text-stone-mist">Dùng số điện thoại đã được quản trị viên tạo tài khoản.</p>
       <div className="mt-6 grid gap-4">
         <label className="grid gap-2 text-sm text-stone-mist">
           Số điện thoại
-          <input {...register("phone", { required: true })} inputMode="tel" className="min-h-12 rounded-sm border border-gilded/50 bg-obsidian px-4 text-ivory focus:outline-none focus:ring-2 focus:ring-antique-gold" />
+          <input {...register("phone", { required: true })} inputMode="tel" className={siteInputClass} />
         </label>
         <label className="grid gap-2 text-sm text-stone-mist">
           Mật khẩu
-          <input {...register("password", { required: true })} type="password" className="min-h-12 rounded-sm border border-gilded/50 bg-obsidian px-4 text-ivory focus:outline-none focus:ring-2 focus:ring-antique-gold" />
+          <input {...register("password", { required: true })} type="password" className={siteInputClass} />
         </label>
-        <SubmitButton pending={pending} label="Đăng nhập" pendingLabel="Đang đăng nhập..." />
+        <SiteSubmitButton pending={pending} label="Đăng nhập" pendingLabel="Đang đăng nhập..." />
         <ResultMessage message={message} />
       </div>
     </form>
@@ -121,7 +132,7 @@ export function CustomerChangePasswordForm({ required }: { required: boolean }) 
 
   return (
     <form
-      className="mx-auto max-w-md rounded-lg border border-gilded/40 bg-card-deep/85 p-6"
+      className="w-full max-w-md border border-[#554634] bg-[#191314] p-5 md:p-7"
       onSubmit={handleSubmit((values) => {
         const formData = new FormData();
         formData.set("currentPassword", values.currentPassword ?? "");
@@ -133,24 +144,24 @@ export function CustomerChangePasswordForm({ required }: { required: boolean }) 
         });
       })}
     >
-      <h1 className="font-serif text-4xl text-ivory">Đổi mật khẩu</h1>
+      <h1 className="font-serif text-4xl font-semibold text-[#decaad]">Đổi mật khẩu</h1>
       {required ? (
         <p className="mt-3 text-sm leading-6 text-antique-gold">Bạn cần đổi mật khẩu mặc định trước khi dùng tài khoản.</p>
       ) : null}
       <div className="mt-6 grid gap-4">
         <label className="grid gap-2 text-sm text-stone-mist">
           Mật khẩu hiện tại
-          <input {...register("currentPassword")} type="password" className="min-h-12 rounded-sm border border-gilded/50 bg-obsidian px-4 text-ivory focus:outline-none focus:ring-2 focus:ring-antique-gold" />
+          <input {...register("currentPassword")} type="password" className={siteInputClass} />
         </label>
         <label className="grid gap-2 text-sm text-stone-mist">
           Mật khẩu mới
-          <input {...register("newPassword", { required: true, minLength: 8 })} type="password" className="min-h-12 rounded-sm border border-gilded/50 bg-obsidian px-4 text-ivory focus:outline-none focus:ring-2 focus:ring-antique-gold" />
+          <input {...register("newPassword", { required: true, minLength: 8 })} type="password" className={siteInputClass} />
         </label>
         <label className="grid gap-2 text-sm text-stone-mist">
           Nhập lại mật khẩu mới
-          <input {...register("confirmPassword", { required: true, minLength: 8 })} type="password" className="min-h-12 rounded-sm border border-gilded/50 bg-obsidian px-4 text-ivory focus:outline-none focus:ring-2 focus:ring-antique-gold" />
+          <input {...register("confirmPassword", { required: true, minLength: 8 })} type="password" className={siteInputClass} />
         </label>
-        <SubmitButton pending={pending} label="Lưu mật khẩu" pendingLabel="Đang lưu..." />
+        <SiteSubmitButton pending={pending} label="Lưu mật khẩu" pendingLabel="Đang lưu..." />
         <ResultMessage message={message} />
       </div>
     </form>
@@ -174,7 +185,7 @@ export function CustomerProfileForm({
 
   return (
     <form
-      className="grid gap-4 rounded-lg border border-gilded/40 bg-card-deep/80 p-5"
+      className="grid gap-4 border border-[#554634] bg-[#191314] p-5 md:p-7"
       onSubmit={handleSubmit((values) => {
         const formData = new FormData();
         formData.set("fullName", values.fullName);
@@ -186,20 +197,20 @@ export function CustomerProfileForm({
         });
       })}
     >
-      <h2 className="font-serif text-3xl text-ivory">Thông tin cá nhân</h2>
+      <h2 className="font-serif text-2xl font-semibold text-ivory">Thông tin cá nhân</h2>
       <label className="grid gap-2 text-sm text-stone-mist">
         Họ tên
-        <input {...register("fullName", { required: true })} className="min-h-12 rounded-sm border border-gilded/50 bg-obsidian px-4 text-ivory focus:outline-none focus:ring-2 focus:ring-antique-gold" />
+        <input {...register("fullName", { required: true })} className={siteInputClass} />
       </label>
       <label className="grid gap-2 text-sm text-stone-mist">
         Email tùy chọn
-        <input {...register("email")} type="email" className="min-h-12 rounded-sm border border-gilded/50 bg-obsidian px-4 text-ivory focus:outline-none focus:ring-2 focus:ring-antique-gold" />
+        <input {...register("email")} type="email" className={siteInputClass} />
       </label>
       <label className="grid gap-2 text-sm text-stone-mist">
         Ngày sinh tùy chọn
-        <input {...register("birthDate")} type="date" className="min-h-12 rounded-sm border border-gilded/50 bg-obsidian px-4 text-ivory focus:outline-none focus:ring-2 focus:ring-antique-gold" />
+        <input {...register("birthDate")} type="date" className={siteInputClass} />
       </label>
-      <SubmitButton pending={pending} label="Lưu thông tin" pendingLabel="Đang lưu..." />
+      <SiteSubmitButton pending={pending} label="Lưu thông tin" pendingLabel="Đang lưu..." />
       <ResultMessage message={message} />
     </form>
   );
