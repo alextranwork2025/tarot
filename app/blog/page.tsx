@@ -1,7 +1,7 @@
-import Link from "next/link";
-
 import { BlogCard } from "@/components/blog/BlogCard";
+import { EmptyState } from "@/components/site/EmptyState";
 import { PageIntro } from "@/components/site/PageIntro";
+import { Pagination } from "@/components/site/Pagination";
 import { SiteShell } from "@/components/site/SiteShell";
 import { getPublishedBlogPosts } from "@/lib/queries/blog";
 
@@ -25,20 +25,15 @@ export default async function BlogPage({ searchParams }: Props) {
     <SiteShell>
       <main>
         <PageIntro title="Blog Tarot" description="Những ghi chú chậm rãi về lá bài, biểu tượng và cách Tarot mở ra cuộc đối thoại với chính mình." image="/images/home-v2/hero.webp" />
-        <section className="mx-auto max-w-[1280px] px-4 pb-16 md:px-8">
-          {result.posts.length === 0 ? (
-            <div className="mt-12 rounded-lg border border-gilded/40 bg-card-deep/75 p-8 text-stone-mist">
-              Chưa có bài viết nào được xuất bản.
-            </div>
-          ) : (
-            <div className="mt-12 grid gap-8 md:grid-cols-3">
+        <section className="mx-auto max-w-[1280px] px-4 pb-14 md:px-8">
+          {result.posts.length ? (
+            <div className="mt-8 grid gap-[1.1rem] sm:grid-cols-2 lg:grid-cols-3">
               {result.posts.map((post) => <BlogCard key={post.id} post={post} />)}
             </div>
+          ) : (
+            <EmptyState title="Bài viết đang được cập nhật" description="Trong lúc chờ, bạn có thể đọc về các loại đá." href="/da-phong-thuy" linkLabel="Kiến thức về đá" />
           )}
-          <nav className="mt-10 flex items-center justify-between text-sm">
-            {result.page > 1 ? <Link className="text-antique-gold" href={`/blog?page=${result.page - 1}`}>← Trang trước</Link> : <span />}
-            {result.page < totalPages ? <Link className="text-antique-gold" href={`/blog?page=${result.page + 1}`}>Trang sau →</Link> : <span />}
-          </nav>
+          <Pagination page={result.page} pages={totalPages} hrefFor={(page) => `/blog?page=${page}`} />
         </section>
       </main>
     </SiteShell>

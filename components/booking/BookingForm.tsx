@@ -8,6 +8,7 @@ import {
   getAvailableBookingSlotsAction,
   type ActionState,
 } from "@/lib/actions/booking";
+import styles from "@/components/site/site.module.css";
 import { BOOKING_SERVICE_SELECTED_EVENT } from "@/lib/booking/events";
 import type { PublicService } from "@/lib/queries/services";
 
@@ -31,7 +32,7 @@ export type BookingCustomerPrefill = {
 };
 
 const initialState: ActionState = { ok: false, message: "" };
-const inputClass = "min-h-12 rounded-sm border border-gilded/50 bg-obsidian px-4 text-ivory focus:outline-none focus:ring-2 focus:ring-antique-gold disabled:cursor-not-allowed disabled:opacity-60";
+const inputClass = "min-h-12 rounded-[3px] border border-[#554634] bg-obsidian px-4 text-ivory focus:outline-none focus:ring-2 focus:ring-antique-gold disabled:cursor-not-allowed disabled:opacity-60";
 const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Ho_Chi_Minh" }).format(new Date());
 
 function FieldError({ message }: { message?: string }) {
@@ -127,16 +128,15 @@ export function BookingForm({
   }
 
   if (!services.length) {
-    return <div id="booking-form" className="scroll-mt-28 border-y border-gilded/30 py-10 text-center text-stone-mist">Chưa có dịch vụ khả dụng để đặt lịch.</div>;
+    return <div id="booking-form" className="scroll-mt-28 border border-[#554634] bg-[#191314] px-5 py-10 text-center text-stone-mist">Chưa có dịch vụ khả dụng để đặt lịch.</div>;
   }
 
   return (
-    <form id="booking-form" onSubmit={handleSubmit(submit)} className="scroll-mt-28 border-y border-gilded/35 py-8">
+    <form id="booking-form" onSubmit={handleSubmit(submit)} className="scroll-mt-28 border border-[#554634] bg-[#191314] p-5 md:p-8">
       <div className="grid gap-8 lg:grid-cols-2">
         <section className="grid content-start gap-5">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-antique-gold">Thông tin của bạn</p>
-            <h3 className="mt-2 font-serif text-3xl text-ivory">Bắt đầu yêu cầu đặt lịch</h3>
+            <h3 className="font-serif text-2xl font-semibold text-ivory">Thông tin của bạn</h3>
           </div>
           <label className="grid gap-2 text-sm text-stone-mist">Họ và tên
             <input {...register("fullName", { required: "Vui lòng nhập họ và tên.", minLength: { value: 2, message: "Họ tên cần ít nhất 2 ký tự." } })} autoComplete="name" className={inputClass} />
@@ -156,10 +156,9 @@ export function BookingForm({
           </label>
         </section>
 
-        <section className="grid content-start gap-5 lg:border-l lg:border-gilded/30 lg:pl-8">
+        <section className="grid content-start gap-5 lg:border-l lg:border-[#554634] lg:pl-8">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-antique-gold">Dịch vụ và thời gian</p>
-            <h3 className="mt-2 font-serif text-3xl text-ivory">Chọn một khoảng phù hợp</h3>
+            <h3 className="font-serif text-2xl font-semibold text-ivory">Dịch vụ và thời gian</h3>
           </div>
           <label className="grid gap-2 text-sm text-stone-mist">Dịch vụ muốn sử dụng
             <select {...register("serviceId", { required: "Vui lòng chọn dịch vụ.", onChange: () => {
@@ -214,7 +213,7 @@ export function BookingForm({
           <button
             type="submit"
             disabled={!isValid || pending || slotsLoading || !slots.length}
-            className="min-h-12 rounded-full bg-antique-gold px-6 text-sm font-semibold uppercase tracking-[0.12em] text-obsidian transition hover:bg-ivory focus:outline-none focus:ring-2 focus:ring-ivory disabled:cursor-not-allowed disabled:opacity-50"
+            className={`${styles.primaryButton} justify-center disabled:opacity-50`}
           >
             {pending ? "Đang gửi yêu cầu..." : "Gửi yêu cầu đặt lịch"}
           </button>

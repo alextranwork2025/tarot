@@ -22,8 +22,8 @@ export default async function BookingPage({ searchParams }: Props) {
     <SiteShell>
       <main>
         <PageIntro title="Chọn một khoảng lặng" description="Gửi yêu cầu đặt lịch đọc Tarot. Thông tin sẽ được xác nhận trước khi phiên đọc diễn ra." image="/images/home-v2/about.webp" />
-        <div className="mx-auto max-w-[1280px] px-4 pb-16 md:px-8">
-          <div className="mt-12">
+        <div className="mx-auto max-w-[1280px] px-4 pb-14 md:px-8">
+          <div className="mt-7">
             <BookingForm
               services={services}
               initialServiceId={initialServiceId}

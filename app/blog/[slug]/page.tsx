@@ -1,10 +1,11 @@
-import { format } from "date-fns";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { BlogImage } from "@/components/blog/BlogImage";
 import { MarkdownContent } from "@/components/blog/MarkdownContent";
+import { Breadcrumb, detailTitleClass } from "@/components/site/DetailParts";
 import { SiteShell } from "@/components/site/SiteShell";
+import { formatPublishedDate } from "@/lib/blog/date";
 import { getBlogPostBySlug } from "@/lib/queries/blog";
 
 export const dynamic = "force-dynamic";
@@ -55,20 +56,18 @@ export default async function BlogPostPage({ params }: Props) {
 
   return (
     <SiteShell>
-      <main className="px-5 pb-20 pt-10 md:px-8">
-        <article className="mx-auto max-w-4xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-antique-gold">
-            {post.published_at ? format(new Date(post.published_at), "dd/MM/yyyy") : "Blog"}
-            {post.profiles?.full_name ? ` · ${post.profiles.full_name}` : ""}
-          </p>
-          <h1 className="mt-4 font-serif text-5xl leading-tight text-ivory md:text-6xl">{post.title}</h1>
-          {post.excerpt ? <p className="mt-5 text-lg leading-8 text-stone-mist">{post.excerpt}</p> : null}
-          <div className="mt-10">
-            <BlogImage src={post.cover_image_url} alt={post.title} priority />
-          </div>
-          <div className="mt-10">
-            <MarkdownContent content={post.content} />
-          </div>
+      <main>
+        <article className="mx-auto max-w-[820px] px-4 pb-14 pt-8 md:px-8">
+          <Breadcrumb href="/blog" label="Blog Tarot" current={post.title} />
+          <header className="mt-7 border-l border-antique-gold pl-6">
+            <h1 className={detailTitleClass}>{post.title}</h1>
+            <p className="mt-3 text-sm text-stone-mist">
+              {[post.published_at ? formatPublishedDate(post.published_at) : null, post.profiles?.full_name].filter(Boolean).join(" · ")}
+            </p>
+          </header>
+          {post.excerpt ? <p className="mt-6 text-lg leading-8 text-ivory">{post.excerpt}</p> : null}
+          {post.cover_image_url ? <div className="mt-7"><BlogImage src={post.cover_image_url} alt={post.title} priority flush /></div> : null}
+          <div className="mt-8"><MarkdownContent content={post.content} /></div>
         </article>
       </main>
     </SiteShell>
