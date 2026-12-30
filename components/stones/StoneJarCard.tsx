@@ -1,17 +1,21 @@
-import { MessageCircleMore } from "lucide-react";
+import { ArrowRight, MessageCircleMore } from "lucide-react";
 import Link from "next/link";
 
-import { StoneImage } from "@/components/stones/StoneImage";
+import { CatalogCard } from "@/components/site/CatalogCard";
+import styles from "@/components/site/site.module.css";
 import { buildStoneJarContactHref } from "@/lib/stones/contact";
 import type { StoneJarSummary } from "@/types/stones";
 
 export function StoneJarCard({ jar }: { jar: StoneJarSummary }) {
-  return <article className="grid gap-4 rounded-lg border border-gilded/40 bg-card-deep/75 p-4 transition hover:-translate-y-1 hover:border-fox-red/80">
-    <StoneImage src={jar.featured_image} alt={jar.name} square />
-    <div><h2 className="font-serif text-3xl text-ivory">{jar.name}</h2><p className="mt-3 text-sm leading-7 text-stone-mist">{jar.short_description ?? "Thông tin đang được cập nhật."}</p>
-      <p className="mt-3 text-sm text-antique-gold">{jar.price == null ? jar.price_label : `${jar.price.toLocaleString("vi-VN")}đ`}</p>
-      <div className="mt-5 flex flex-wrap gap-3"><Link href={`/lo-da-phong-thuy/${jar.slug}`} className="inline-flex min-h-10 items-center rounded-full border border-gilded/60 px-4 text-sm text-ivory hover:border-antique-gold hover:text-antique-gold">Xem chi tiết</Link>
-        <a href={buildStoneJarContactHref(jar.name, `/lo-da-phong-thuy/${jar.slug}`)} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-full bg-antique-gold px-4 text-sm font-semibold text-obsidian"><MessageCircleMore size={16} aria-hidden="true" />Liên hệ tư vấn</a></div>
-    </div>
-  </article>;
+  const href = `/lo-da-phong-thuy/${jar.slug}`;
+  return (
+    <CatalogCard href={href} image={jar.featured_image} title={jar.name}>
+      <p className="mt-2 text-sm leading-7 text-stone-mist">{jar.short_description ?? "Thông tin đang được cập nhật."}</p>
+      <p className="mb-3 mt-2 font-semibold text-antique-gold">{jar.price == null ? jar.price_label : `${jar.price.toLocaleString("vi-VN")}đ`}</p>
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
+        <a href={buildStoneJarContactHref(jar.name, href)} target="_blank" rel="noreferrer" className={styles.primaryButton}><MessageCircleMore size={16} aria-hidden="true" />Liên hệ tư vấn</a>
+        <Link href={href} className={styles.textLink}>Xem chi tiết <ArrowRight size={15} aria-hidden="true" /></Link>
+      </div>
+    </CatalogCard>
+  );
 }
