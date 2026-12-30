@@ -10,6 +10,7 @@ import {
 import { maskPhone } from "@/lib/format/privacy";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
+import { verifyCurrentPassword } from "@/lib/supabase/verify-password";
 import {
   adminCreateCustomerSchema,
   changePasswordSchema,
@@ -153,7 +154,28 @@ export async function customerChangePasswordAction(
   }
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.updateUser({ password: parsed.data.newPassword });
+  const { data: session } = await supabase.auth.getUser();
+
+  if (!session.user?.phone) {
+    return { ok: false, message: "Chưa thể đổi mật khẩu. Vui lòng đăng nhập lại rồi thử tiếp." };
+  }
+
+  const check = await verifyCurrentPassword(session.user.phone, parsed.data.currentPassword);
+
+  if (check !== "ok") {
+    return {
+      ok: false,
+      message: check === "wrong-password"
+        ? "Mật khẩu hiện tại không đúng."
+        : "Chưa thể kiểm tra mật khẩu hiện tại. Vui lòng thử lại sau.",
+    };
+  }
+
+  const { error } = await supabase.auth.updateUser({
+    password: parsed.data.newPassword,
+    // Supabase enforces this itself when the project requires the current password.
+    current_password: parsed.data.currentPassword,
+  });
 
   if (error) {
     return { ok: false, message: "Chưa thể đổi mật khẩu. Vui lòng đăng nhập lại rồi thử tiếp." };

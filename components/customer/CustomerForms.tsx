@@ -151,7 +151,7 @@ export function CustomerChangePasswordForm({ required }: { required: boolean }) 
       <div className="mt-6 grid gap-4">
         <label className="grid gap-2 text-sm text-stone-mist">
           Mật khẩu hiện tại
-          <input {...register("currentPassword")} type="password" className={siteInputClass} />
+          <input {...register("currentPassword", { required: true })} type="password" className={siteInputClass} />
         </label>
         <label className="grid gap-2 text-sm text-stone-mist">
           Mật khẩu mới
