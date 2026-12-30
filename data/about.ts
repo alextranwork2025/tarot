@@ -14,22 +14,19 @@ export const tarotPhilosophyPoints = [
   "Phiên trải bài tập trung vào hiện tại, lựa chọn và khả năng hành động.",
 ];
 
-export const readerProfiles = [
-  {
-    name: "[Tên Tarot Reader]",
-    role: "[Vai trò sẽ được cập nhật]",
-    image: "/images/reader-portrait.svg",
-    imageAlt: "Ảnh đại diện minh họa cho hồ sơ Tarot Reader sẽ được cập nhật.",
-    story: "[Câu chuyện đến với Tarot sẽ được cập nhật]",
-    style: "[Phong cách tư vấn sẽ được cập nhật]",
-    topics: [
-      "[Chủ đề đồng hành 1]",
-      "[Chủ đề đồng hành 2]",
-      "[Chủ đề đồng hành 3]",
-    ],
-    quote: "[Câu trích dẫn cá nhân sẽ được cập nhật]",
-  },
-];
+export type ReaderProfile = {
+  name: string;
+  role: string;
+  image: string;
+  imageAlt: string;
+  story: string;
+  style: string;
+  topics: string[];
+  quote: string;
+};
+
+// The "Người đồng hành" section on /gioi-thieu stays hidden until a confirmed profile is added here.
+export const readerProfiles: ReaderProfile[] = [];
 
 export const brandValues = [
   {

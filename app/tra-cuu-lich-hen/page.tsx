@@ -11,9 +11,9 @@ export default function LookupPage() {
   return (
     <SiteShell>
       <main>
-        <PageIntro title="Lịch hẹn của bạn" description="Nhập cả mã đặt lịch và số điện thoại để xem thông tin tối thiểu, không hiển thị dữ liệu nội bộ." image="/images/home-v2/hero.webp" />
-        <div className="mx-auto max-w-[1280px] px-4 pb-16 md:px-8">
-          <div className="mt-12">
+        <PageIntro title="Lịch hẹn của bạn" description="Nhập mã đặt lịch và số điện thoại để xem hoặc gửi yêu cầu hủy lịch hẹn." image="/images/home-v2/hero.webp" />
+        <div className="mx-auto max-w-[1280px] px-4 pb-14 md:px-8">
+          <div className="mt-7">
             <LookupForm />
           </div>
         </div>
