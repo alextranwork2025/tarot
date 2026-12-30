@@ -4,8 +4,7 @@ import { notFound } from "next/navigation";
 
 import { BlogImage } from "@/components/blog/BlogImage";
 import { MarkdownContent } from "@/components/blog/MarkdownContent";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
+import { SiteShell } from "@/components/site/SiteShell";
 import { getBlogPostBySlug } from "@/lib/queries/blog";
 
 export const dynamic = "force-dynamic";
@@ -55,9 +54,8 @@ export default async function BlogPostPage({ params }: Props) {
   }
 
   return (
-    <>
-      <Header />
-      <main className="px-5 pb-20 pt-32 md:px-8">
+    <SiteShell>
+      <main className="px-5 pb-20 pt-10 md:px-8">
         <article className="mx-auto max-w-4xl">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-antique-gold">
             {post.published_at ? format(new Date(post.published_at), "dd/MM/yyyy") : "Blog"}
@@ -73,7 +71,6 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
         </article>
       </main>
-      <Footer />
-    </>
+    </SiteShell>
   );
 }

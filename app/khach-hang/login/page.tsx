@@ -1,3 +1,4 @@
+import { SiteShell } from "@/components/site/SiteShell";
 import { CustomerLoginForm } from "@/components/customer/CustomerForms";
 
 export const metadata = {
@@ -19,8 +20,10 @@ export default async function CustomerLoginPage({ searchParams }: Props) {
   const notice = params.reason ? notices[params.reason] : undefined;
 
   return (
-    <main className="grid min-h-screen place-items-center px-5 py-24">
-      <CustomerLoginForm notice={notice} />
-    </main>
+    <SiteShell>
+      <main className="grid place-items-center px-5 py-24">
+        <CustomerLoginForm notice={notice} />
+      </main>
+    </SiteShell>
   );
 }

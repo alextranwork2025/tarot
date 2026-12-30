@@ -14,8 +14,7 @@ import {
 } from "lucide-react";
 
 import { BookingForm } from "@/components/booking/BookingForm";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
+import { SiteShell } from "@/components/site/SiteShell";
 import { ServiceCard } from "@/components/services/ServiceCard";
 import { ServiceFaq } from "@/components/services/ServiceFaq";
 import { getCustomerAccess } from "@/lib/auth/customer";
@@ -97,8 +96,7 @@ export default async function ServicesPage() {
   const faqJsonLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqItems.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) };
 
   return (
-    <>
-      <Header />
+    <SiteShell>
       <main className="min-h-screen pb-24">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
@@ -161,7 +159,6 @@ export default async function ServicesPage() {
           <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.65fr_1fr]"><div><ShieldCheck className="text-antique-gold" size={25} aria-hidden="true" /><SectionHeading eyebrow="Thông tin cần biết">Câu hỏi thường gặp</SectionHeading><p className="mt-5 flex items-center gap-2 text-sm text-stone-mist"><LockKeyhole size={16} className="text-antique-gold" aria-hidden="true" />Nội dung trao đổi được tôn trọng và bảo mật.</p></div><ServiceFaq items={faqItems} /></div>
         </section>
       </main>
-      <Footer />
-    </>
+    </SiteShell>
   );
 }

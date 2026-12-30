@@ -1,8 +1,8 @@
 import Link from "next/link";
 
 import { BlogCard } from "@/components/blog/BlogCard";
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
+import { PageIntro } from "@/components/site/PageIntro";
+import { SiteShell } from "@/components/site/SiteShell";
 import { getPublishedBlogPosts } from "@/lib/queries/blog";
 
 export const dynamic = "force-dynamic";
@@ -22,13 +22,10 @@ export default async function BlogPage({ searchParams }: Props) {
   const totalPages = Math.max(1, Math.ceil(result.count / result.pageSize));
 
   return (
-    <>
-      <Header />
-      <main className="px-5 pb-20 pt-32 md:px-8">
-        <section className="mx-auto max-w-7xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-antique-gold">Góc chia sẻ</p>
-          <h1 className="mt-4 font-serif text-5xl text-ivory md:text-6xl">Blog Tarot</h1>
-          <p className="mt-5 max-w-2xl text-stone-mist">Những ghi chú chậm rãi về lá bài, biểu tượng và cách Tarot mở ra cuộc đối thoại với chính mình.</p>
+    <SiteShell>
+      <main>
+        <PageIntro title="Blog Tarot" description="Những ghi chú chậm rãi về lá bài, biểu tượng và cách Tarot mở ra cuộc đối thoại với chính mình." image="/images/home-v2/hero.webp" />
+        <section className="mx-auto max-w-[1280px] px-4 pb-16 md:px-8">
           {result.posts.length === 0 ? (
             <div className="mt-12 rounded-lg border border-gilded/40 bg-card-deep/75 p-8 text-stone-mist">
               Chưa có bài viết nào được xuất bản.
@@ -44,7 +41,6 @@ export default async function BlogPage({ searchParams }: Props) {
           </nav>
         </section>
       </main>
-      <Footer />
-    </>
+    </SiteShell>
   );
 }
