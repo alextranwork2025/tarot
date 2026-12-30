@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { Breadcrumb, DetailAside, DetailSection, detailTitleClass, TextSection } from "@/components/site/DetailParts";
+import { RuleHeading } from "@/components/site/RuleHeading";
 import { SiteShell } from "@/components/site/SiteShell";
 import { MarkdownContent } from "@/components/blog/MarkdownContent";
 import { BraceletCard } from "@/components/bracelets/BraceletCard";
@@ -23,10 +24,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `${baseUrl}/vong-tay-phong-thuy/${bracelet.slug}`;
   const image = absoluteImageUrl(bracelet.featured_image);
   return { title, description, alternates: { canonical: url }, openGraph: { title, description, url, type: "website", images: image ? [{ url: image, alt: bracelet.name }] : undefined } };
-}
-
-function TextSection({ title, value }: { title: string; value: string | null }) {
-  return value ? <section className="border-t border-gilded/30 py-9"><h2 className="font-serif text-3xl text-ivory">{title}</h2><p className="mt-4 whitespace-pre-line text-base leading-8 text-stone-mist">{value}</p></section> : null;
 }
 
 function SpecRow({ label, value }: { label: string; value: string | null }) {
@@ -52,39 +49,38 @@ export default async function BraceletDetailPage({ params }: Props) {
 
   return (
     <SiteShell>
-      <main className="min-h-screen px-5 pb-44 pt-10 md:px-8 md:pb-24">
+      <main>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
-        <div className="mx-auto max-w-7xl">
-          <nav className="text-sm text-stone-mist"><Link href="/vong-tay-phong-thuy" className="text-antique-gold">Vòng tay phong thủy</Link> / {bracelet.name}</nav>
-          <section className="grid gap-10 py-12 lg:grid-cols-[0.9fr_1fr]">
+        <div className="mx-auto max-w-[1280px] px-4 pb-14 pt-8 md:px-8">
+          <Breadcrumb href="/vong-tay-phong-thuy" label="Vòng tay phong thủy" current={bracelet.name} />
+          <section className="grid gap-8 py-8 lg:grid-cols-[0.9fr_1fr]">
             <BraceletGallery images={images} name={bracelet.name} />
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.24em] text-antique-gold">Mã {bracelet.product_code}</p>
-              <h1 className="mt-4 font-serif text-5xl text-ivory md:text-7xl">{bracelet.name}</h1>
-              <p className="mt-6 text-lg leading-9 text-stone-mist">{bracelet.short_description}</p>
-              <div className="mt-6 grid gap-3 text-sm text-stone-mist">
+            <div className="border-l border-antique-gold pl-6">
+              <p className="text-sm text-antique-gold">Mã {bracelet.product_code}</p>
+              <h1 className={`${detailTitleClass} mt-1`}>{bracelet.name}</h1>
+              <p className="mt-4 text-lg leading-8 text-stone-mist">{bracelet.short_description}</p>
+              <div className="mt-4 grid gap-2 text-sm text-stone-mist">
                 <p>Loại đá: <span className="text-ivory">{bracelet.stones.map((stone) => stone.name).join(", ")}</span></p>
                 <p>Kích thước hạt: <span className="text-ivory">{bracelet.bead_sizes_mm.map((size) => `${size} mm`).join(", ")}</span></p>
                 <p>Kích cỡ vòng/chu vi cổ tay: <span className="text-ivory">{bracelet.wrist_sizes_cm.join(", ")}</span></p>
                 <p>Tình trạng: <span className="text-ivory">{braceletAvailabilityLabels[bracelet.availability]}</span></p>
               </div>
-              <p className="mt-6 font-serif text-3xl text-antique-gold">{price}</p>
-              <div className="mt-7">
+              <p className="mt-5 text-2xl font-semibold text-antique-gold">{price}</p>
+              <div className="mt-5">
                 <BraceletConsultation name={bracelet.name} productCode={bracelet.product_code} beadSizesMm={bracelet.bead_sizes_mm} zaloUrl={settings.zalo_url} facebookUrl={settings.facebook_url} />
               </div>
             </div>
           </section>
 
-          <div className="grid gap-10 lg:grid-cols-[1fr_340px]">
+          <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
             <div>
-              <section className="border-t border-gilded/30 py-9"><MarkdownContent content={bracelet.content} /></section>
+              {bracelet.content ? <DetailSection><MarkdownContent content={bracelet.content} /></DetailSection> : null}
               <TextSection title="Ý nghĩa phong thủy" value={bracelet.meaning ? `${bracelet.meaning}\n\nNội dung phong thủy mang tính biểu tượng và tham khảo, không thay thế tư vấn chuyên môn và không cam kết chữa bệnh hay bảo đảm tài lộc.` : null} />
               <TextSection title="Hướng dẫn đo cổ tay" value={bracelet.wrist_measurement_guide} />
               <TextSection title="Hướng dẫn sử dụng và bảo quản" value={bracelet.care_guide} />
               <TextSection title="Chính sách liên quan" value={bracelet.policy} />
             </div>
-            <aside className="h-fit rounded-lg border border-gilded/40 bg-card-deep/75 p-5 lg:sticky lg:top-24">
-              <h2 className="font-serif text-2xl text-ivory">Thông số sản phẩm</h2>
+            <DetailAside title="Thông số sản phẩm">
               <dl className="mt-4 text-sm">
                 <SpecRow label="Mã sản phẩm" value={bracelet.product_code} />
                 <SpecRow label="Loại đá" value={bracelet.stones.map((stone) => stone.name).join(", ")} />
@@ -100,10 +96,17 @@ export default async function BraceletDetailPage({ params }: Props) {
                 <SpecRow label="Xử lý đá" value={bracelet.treatment} />
                 <SpecRow label="Chứng nhận" value={bracelet.certification} />
               </dl>
-            </aside>
+            </DetailAside>
           </div>
 
-          {related.length ? <section className="mt-14 border-t border-gilded/30 pt-10"><h2 className="font-serif text-4xl text-ivory">Vòng tay liên quan</h2><div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{related.map((item) => <BraceletCard key={item.id} bracelet={item} />)}</div></section> : null}
+          {related.length ? (
+            <section className="mt-8">
+              <RuleHeading title="Vòng tay liên quan" />
+              <div className="grid gap-[1.1rem] sm:grid-cols-2 lg:grid-cols-3">
+                {related.map((item) => <BraceletCard key={item.id} bracelet={item} />)}
+              </div>
+            </section>
+          ) : null}
         </div>
       </main>
     </SiteShell>

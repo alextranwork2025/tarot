@@ -224,6 +224,11 @@
   .page > header a[href="/dat-lich"] { order: 2; }
 }
 
+/* Keeps the footer clear of the fixed contact bar on bracelet pages. */
+@media (max-width: 767px) {
+  .page:has([data-mobile-bar]) { padding-bottom: 7.5rem; }
+}
+
 @media (max-width: 850px) {
   .introInner, .footerInner { padding-left: 1.4rem; padding-right: 1.4rem; }
 }

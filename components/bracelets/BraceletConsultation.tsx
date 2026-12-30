@@ -40,21 +40,21 @@ export function BraceletConsultation({ name, productCode, beadSizesMm, zaloUrl, 
     <>
       <div className="grid gap-3 sm:grid-cols-2">
         {channels.map((channel) => (
-          <a key={channel.label} href={channel.href} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-antique-gold px-5 text-sm font-semibold text-obsidian hover:bg-ivory">
+          <a key={channel.label} href={channel.href} target="_blank" rel="noreferrer" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-antique-gold px-5 text-sm font-semibold text-obsidian">
             <MessageCircleMore size={18} aria-hidden="true" />
             {channel.label}
           </a>
         ))}
-        <button type="button" onClick={copyMessage} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-gilded/60 px-5 text-sm text-ivory hover:border-antique-gold hover:text-antique-gold sm:col-span-2">
+        <button type="button" onClick={copyMessage} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[3px] border border-gilded/60 px-5 text-sm text-ivory hover:border-antique-gold hover:text-antique-gold sm:col-span-2">
           {copied ? <Check size={17} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />}
           {copied ? "Đã sao chép nội dung tư vấn" : "Sao chép nội dung tư vấn"}
         </button>
       </div>
       {channels.length ? (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-gilded/35 bg-obsidian/95 p-3 backdrop-blur md:hidden">
+        <div data-mobile-bar className="fixed inset-x-0 bottom-0 z-30 border-t border-gilded/35 bg-obsidian/95 p-3 backdrop-blur md:hidden">
           <div className="grid gap-2">
             {channels.map((channel) => (
-              <a key={`mobile-${channel.label}`} href={channel.href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-antique-gold px-4 text-sm font-semibold text-obsidian">
+              <a key={`mobile-${channel.label}`} href={channel.href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[3px] bg-antique-gold px-4 text-sm font-semibold text-obsidian">
                 <MessageCircleMore size={17} aria-hidden="true" />
                 {channel.label.replace(" để tư vấn", "")}
               </a>
