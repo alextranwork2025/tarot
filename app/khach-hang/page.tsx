@@ -1,13 +1,19 @@
 import Link from "next/link";
 
+import { detailTitleClass } from "@/components/site/DetailParts";
+import { EmptyState } from "@/components/site/EmptyState";
+import { RuleHeading } from "@/components/site/RuleHeading";
 import { SiteShell } from "@/components/site/SiteShell";
 import { customerSignOutAction } from "@/lib/actions/customer/account";
 import { requireCustomer } from "@/lib/auth/customer";
+import { appointmentStatusLabels } from "@/lib/booking/status";
 import { maskPhone } from "@/lib/format/privacy";
 import { formatAdminAppointmentDate } from "@/lib/queries/admin";
 import { getCustomerAppointments } from "@/lib/queries/customer";
 
 export const dynamic = "force-dynamic";
+
+const linkClass = "inline-flex min-h-10 items-center rounded-[3px] border border-[#554634] px-4 text-sm text-stone-mist hover:border-antique-gold hover:text-antique-gold";
 
 export default async function CustomerDashboardPage() {
   const customer = await requireCustomer();
@@ -15,35 +21,41 @@ export default async function CustomerDashboardPage() {
 
   return (
     <SiteShell>
-      <main className="px-5 py-10 md:px-8">
-        <div className="mx-auto max-w-6xl">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-            <div>
-              <p className="text-sm text-antique-gold">Xin chào {customer.full_name}</p>
-              <h1 className="font-serif text-5xl text-ivory">Tài khoản khách hàng</h1>
-              <p className="mt-3 text-sm text-stone-mist">Số điện thoại: {maskPhone(customer.phone)}</p>
+      <main>
+        <div className="mx-auto max-w-[1280px] px-4 pb-14 pt-8 md:px-8">
+          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div className="border-l border-antique-gold pl-6">
+              <h1 className={detailTitleClass}>Xin chào {customer.full_name}</h1>
+              <p className="mt-2 text-sm text-stone-mist">Số điện thoại: {maskPhone(customer.phone)}</p>
             </div>
-            <form action={customerSignOutAction}>
-              <button className="min-h-10 rounded-full border border-gilded px-4 text-sm text-stone-mist hover:text-antique-gold">Đăng xuất</button>
-            </form>
+            <div className="flex flex-wrap gap-2">
+              <Link href="/khach-hang/ho-so" className={linkClass}>Hồ sơ</Link>
+              <Link href="/khach-hang/doi-mat-khau" className={linkClass}>Đổi mật khẩu</Link>
+              <form action={customerSignOutAction}>
+                <button className={linkClass}>Đăng xuất</button>
+              </form>
+            </div>
           </div>
-          <nav className="mt-8 flex flex-wrap gap-3">
-            <Link href="/khach-hang/ho-so" className="rounded-full border border-gilded/50 px-4 py-2 text-sm text-stone-mist hover:border-antique-gold hover:text-antique-gold">Hồ sơ</Link>
-            <Link href="/khach-hang/doi-mat-khau" className="rounded-full border border-gilded/50 px-4 py-2 text-sm text-stone-mist hover:border-antique-gold hover:text-antique-gold">Đổi mật khẩu</Link>
-          </nav>
-          <section className="mt-10 rounded-lg border border-gilded/40 bg-card-deep/75 p-5">
-            <h2 className="font-serif text-3xl text-ivory">Lịch hẹn của bạn</h2>
-            <div className="mt-5 grid gap-3">
-              {appointments.length === 0 ? (
-                <p className="text-stone-mist">Bạn chưa có lịch hẹn nào.</p>
-              ) : (
-                appointments.map((appointment) => (
-                  <Link key={appointment.id} href={`/khach-hang/lich-hen/${appointment.id}`} className="rounded-sm border border-gilded/30 p-4 text-stone-mist hover:border-antique-gold">
-                    <span className="text-antique-gold">{appointment.booking_code}</span> · {appointment.services?.name ?? "Dịch vụ"} · {formatAdminAppointmentDate(appointment)} · {appointment.status}
-                  </Link>
-                ))
-              )}
-            </div>
+          <section className="mt-10">
+            <RuleHeading title="Lịch hẹn của bạn" />
+            {appointments.length === 0 ? (
+              <EmptyState title="Bạn chưa có lịch hẹn nào" description="Chọn một dịch vụ và khung giờ phù hợp để bắt đầu." href="/dat-lich" linkLabel="Đặt lịch" />
+            ) : (
+              <ul className="grid gap-3">
+                {appointments.map((appointment) => (
+                  <li key={appointment.id}>
+                    <Link href={`/khach-hang/lich-hen/${appointment.id}`} className="grid gap-x-6 gap-y-1 border border-[#554634] bg-[#191314] px-5 py-4 text-sm text-stone-mist transition-colors hover:border-antique-gold md:grid-cols-[1fr_auto_9rem] md:items-center">
+                      <span className="min-w-0">
+                        <span className="block font-serif text-2xl font-semibold text-ivory">{appointment.services?.name ?? "Dịch vụ"}</span>
+                        <span>Mã: {appointment.booking_code}</span>
+                      </span>
+                      <span>{formatAdminAppointmentDate(appointment)}</span>
+                      <span className="text-antique-gold md:text-right">{appointmentStatusLabels[appointment.status]}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
         </div>
       </main>

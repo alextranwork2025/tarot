@@ -1,4 +1,5 @@
 import { createAdminClient } from "@/lib/supabase/admin";
+import type { AppointmentStatus } from "@/types/database.types";
 
 export type CustomerAppointment = {
   id: string;
@@ -6,7 +7,7 @@ export type CustomerAppointment = {
   appointment_date: string;
   start_time: string;
   end_time: string;
-  status: string;
+  status: AppointmentStatus;
   service_id: string;
   services?: { name: string; duration_minutes: number; price: number } | null;
 };

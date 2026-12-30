@@ -21,7 +21,7 @@ export default async function CustomerLoginPage({ searchParams }: Props) {
 
   return (
     <SiteShell>
-      <main className="grid place-items-center px-5 py-24">
+      <main className="grid place-items-center px-4 py-14 md:py-20">
         <CustomerLoginForm notice={notice} />
       </main>
     </SiteShell>
